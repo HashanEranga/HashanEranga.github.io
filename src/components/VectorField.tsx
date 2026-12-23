@@ -61,10 +61,12 @@ export default function VectorField() {
       const colours = [...legend.current!.querySelectorAll("i")].map((swatch) => getComputedStyle(swatch).color);
 
       const wide = w > 900;
-      const cx = w * (wide ? 0.58 : 0.5);
+      // On wide screens the field sits between the key and the portrait.
+      const right = wide ? (canvas.current!.parentElement!.querySelector<HTMLElement>(".portrait")?.getBoundingClientRect().left ?? w) : w;
+      const cx = wide ? (right + 240) / 2 : w * 0.5;
       const cy = h * (wide ? 0.47 : 0.5);
-      const size = wide ? Math.min(w * 0.24, h * 0.36) : Math.min(w * 0.33, h * 0.32);
-      const stretch = wide ? 1.45 : 1;
+      const size = wide ? Math.min((right - 240) * 0.33, h * 0.36) : Math.min(w * 0.33, h * 0.32);
+      const stretch = wide ? 1.2 : 1;
 
       const idleX = cx + Math.sin(t * 0.33) * size * stretch * 0.8;
       const idleY = cy + Math.sin(t * 0.47 + 1) * size * 0.55;
@@ -119,9 +121,9 @@ export default function VectorField() {
         const font = (hot ? 17 : 14) * (wide ? 1 : 0.88);
         ctx.font = `${hot ? 700 : 500} ${font}px ${family}`;
         const width = ctx.measureText(p.term!).width;
-        const left = p.sx + 10 + width > w - 8 ? p.sx - 10 - width : p.sx + 10;
+        const left = p.sx + 10 + width > right - 8 ? p.sx - 10 - width : p.sx + 10;
         const box = [left - 6, p.sy - font * 0.8, left + width + 6, p.sy + font * 0.8];
-        const free = left > 4 && box[1] > 0 && boxes.every((b) => box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]);
+        const free = left > 4 && left + width < right && box[1] > 0 && boxes.every((b) => box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]);
         const show = free && (hot || picked || p.depth > 0.35);
         if (show) boxes.push(box);
         const goal = show ? (hot || picked ? 1 : 0.72) : 0;

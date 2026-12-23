@@ -65,6 +65,9 @@ export default function Home() {
       <section className="hero">
         <VectorField />
         <div className="hero-text wrap">
+          {/* Static export serves this file as is, so next/image adds nothing here. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="portrait" src="/images/hashan-eranga.webp" alt="Hashan Eranga" width={460} height={460} fetchPriority="high" />
           <h1><span className="name">Hashan Eranga</span> <span className="claim">builds AI agents and measures whether they work.</span></h1>
           <div>
             <p>
