@@ -23,8 +23,18 @@ export default function ThemeToggle() {
       className="theme-toggle"
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      onClick={() => {
-        document.documentElement.dataset.theme = next;
+      onClick={(event) => {
+        const apply = () => { document.documentElement.dataset.theme = next; };
+        const root = document.documentElement;
+        const box = event.currentTarget.getBoundingClientRect();
+        root.style.setProperty("--from-x", `${box.left + box.width / 2}px`);
+        root.style.setProperty("--from-y", `${box.top + box.height / 2}px`);
+        // The new theme opens as a circle from the button, where the browser supports it.
+        if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.startViewTransition(apply);
+        } else {
+          apply();
+        }
         try { localStorage.setItem("theme", next); } catch { /* the choice lasts for this page only */ }
         setTheme(next);
       }}

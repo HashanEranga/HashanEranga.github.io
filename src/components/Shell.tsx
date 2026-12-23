@@ -20,9 +20,6 @@ export function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="wrap">
-        {/* Static export serves this file as is, so next/image adds nothing here. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/hashan-eranga.webp" alt="Portrait of Hashan Eranga" width={480} height={480} loading="lazy" />
         <div>
           <h2>Talk to me about AI engineering</h2>
           <p>I am open to AI engineering roles, collaborations, and teaching.</p>
