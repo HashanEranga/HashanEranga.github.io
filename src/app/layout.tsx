@@ -1,119 +1,37 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
+import { Footer, Header } from "@/components/Shell";
+import { site } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Public_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Hashan Eranga - Senior Software Engineer | Applied AI",
-  description: "Senior Software Engineer building LLM applications, RAG pipelines, and AI agents, with a background in .NET, Angular, Docker, and Kubernetes.",
-  keywords: [
-    "Hashan Eranga",
-    "Senior Software Engineer",
-    "AI Engineer",
-    "Generative AI",
-    "Agentic AI",
-    "LLM",
-    "RAG",
-    "Machine Learning",
-    "Semantic Kernel",
-    "LangChain",
-    "Full Stack Developer",
-    ".NET Developer",
-    "Angular Developer",
-    "Cloud Architecture",
-    "Azure",
-    "Kubernetes",
-    "Docker",
-    "TypeScript",
-    "C#",
-    "Software Development",
-    "Tech Leadership",
-    "IEEE Volunteer",
-    "Sri Lanka",
-    "Cloud Solutions International"
-  ],
-  authors: [{ name: "Hashan Eranga", url: "https://hashaneranga.github.io" }],
-  creator: "Hashan Eranga",
-  publisher: "Hashan Eranga",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://hashaneranga.github.io",
-    title: "Hashan Eranga - Senior Software Engineer | Applied AI",
-    description: "Senior Software Engineer building LLM applications, RAG pipelines, and AI agents, with a background in .NET, Angular, Docker, and Kubernetes.",
-    siteName: "Hashan Eranga Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hashan Eranga - Senior Software Engineer | Applied AI",
-    description: "Senior Software Engineer building LLM applications, RAG pipelines, and AI agents, with a background in .NET, Angular, Docker, and Kubernetes.",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: "%s | Hashan Eranga" },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f5f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1426" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="canonical" href="https://hashaneranga.github.io" />
-        <meta name="theme-color" content="#0f172a" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "name": "Hashan Eranga",
-              "jobTitle": "Senior Software Engineer",
-              "worksFor": {
-                "@type": "Organization",
-                "name": "Cloud Solutions International"
-              },
-              "address": {
-                "@type": "PostalAddress",
-                "addressCountry": "LK"
-              },
-              "alumniOf": {
-                "@type": "EducationalOrganization",
-                "name": "University of Peradeniya"
-              },
-              "knowsAbout": [
-                "Generative AI",
-                "Agentic AI",
-                "Retrieval-Augmented Generation",
-                "Machine Learning",
-                ".NET",
-                "Angular",
-                "Cloud Computing",
-                "Software Architecture",
-                "Team Leadership"
-              ],
-              "sameAs": [
-                "https://www.linkedin.com/in/hashaneranga",
-                "https://hashaneranga.github.io",
-                "https://github.com/hashaneranga"
-              ]
-            })
-          }}
-        />
-      </head>
-      <body className={`${inter.className} bg-slate-900 text-white antialiased`}>
-        {children}
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );
