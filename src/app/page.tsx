@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd } from "@/components/Shell";
+import AgentFlow from "@/components/AgentFlow";
+import SetupChart from "@/components/SetupChart";
+import { Contact, JsonLd } from "@/components/Shell";
+import TraceExplorer from "@/components/TraceExplorer";
 import { caseStudies, otherProjects } from "@/data/projects";
-import { certifications, education, experience, site, skills } from "@/data/site";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -48,24 +51,17 @@ const jsonLd = {
   ],
 };
 
-const triad = [
-  { method: "Prompted", note: "no documents", score: 1.93 },
-  { method: "Fine-tuned", note: "LoRA", score: 2.53 },
-  { method: "RAG", note: "with documents", score: 3.97 },
-];
-
 export default function Home() {
   return (
     <>
       <JsonLd data={jsonLd} />
 
       <section className="hero wrap">
+        <h1>Hashan Eranga builds AI agents and measures whether they work.</h1>
         <div>
-          <h1>Hashan Eranga builds AI agents and measures whether they work.</h1>
           <p className="lede">
             I am a Senior Software Engineer in Colombo, Sri Lanka. I build LLM applications, RAG pipelines, and
-            agents for enterprise healthcare software, with 5 years of experience in software engineering and
-            applied AI.
+            agents that run in production in enterprise healthcare software.
           </p>
           <p className="actions">
             <a className="button" href="#contact">Contact me</a>
@@ -73,29 +69,51 @@ export default function Home() {
             <a href={site.linkedin} rel="me">LinkedIn</a>
           </p>
         </div>
+      </section>
 
-        <figure className="chart">
-          <figcaption>
-            <strong>Same model, three methods</strong>
-            <span>Llama 3.1 8B answering 100 hospital questions. Average judge score out of 5.</span>
-          </figcaption>
-          <dl>
-            {triad.map((row) => (
-              <div key={row.method} className={row.method === "RAG" ? "bar best" : "bar"}>
-                <dt>{row.method} <span>{row.note}</span></dt>
-                <dd>
-                  <i style={{ width: `${(row.score / 5) * 100}%` }} aria-hidden="true" />
-                  <b>{row.score.toFixed(2)}</b>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <Link href={`/projects/${caseStudies[0].slug}/`}>Read how I tested it</Link>
-        </figure>
+      <section className="wrap" aria-labelledby="trace-title">
+        <h2 id="trace-title" className="trace-title">Pick a question. See which method gets it right.</h2>
+        <TraceExplorer />
+      </section>
+
+      <section className="wrap block duo" aria-labelledby="result-title">
+        <div>
+          <h2 id="result-title">A small model with documents beat GPT‑4.1 without them</h2>
+          <p>
+            I ran 10 setups over 100 held-out questions and had an independent LLM judge score all 1,000 answers.
+            Retrieval lifted Llama 3.1 8B from 1.93 to 3.97, and cut safety flags from 26% to 5%.
+          </p>
+          <p>
+            The logs also show what to fix next: the exact section reached the model on only 32 of 100 questions.
+          </p>
+          <p><Link href={`/projects/${caseStudies[0].slug}/`}>Read the full method and results</Link></p>
+        </div>
+        <SetupChart />
+      </section>
+
+      <section className="wrap block" aria-labelledby="flow-title">
+        <h2 id="flow-title">I let code decide and agents explain</h2>
+        <p className="lede">
+          This is my design for Tickmark, which helps auditors find risky journal entries. Agents work only where
+          judgement and language help. Select a step to see why.
+        </p>
+        <AgentFlow />
+        <p><Link href="/projects/tickmark-audit-journal-entry-review/">Read the Tickmark design</Link></p>
+      </section>
+
+      <section className="wrap block production" aria-labelledby="prod-title">
+        <h2 id="prod-title">In production at Cloud Solutions International</h2>
+        <ul>
+          <li><h3>Clinical notes</h3><p>Co-developed an LLM-based generator that drafts patient progress notes.</p></li>
+          <li><h3>Agents</h3><p>Semantic Kernel agents in .NET, with tool calling and internal services exposed through MCP.</p></li>
+          <li><h3>Retrieval</h3><p>RAG over internal documents, from ingestion and chunking to vector search.</p></li>
+          <li><h3>Model choice</h3><p>One layer over OpenAI, Azure OpenAI, and local models, so teams can switch on cost, speed, or quality.</p></li>
+        </ul>
+        <p><Link href="/about/">See my experience, skills, and education</Link></p>
       </section>
 
       <section id="work" className="wrap block">
-        <h2>Selected work</h2>
+        <h2>All projects</h2>
         <ul className="work">
           {caseStudies.map((project) => (
             <li key={project.slug}>
@@ -121,68 +139,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="experience" className="wrap block">
-        <h2>Experience</h2>
-        <ol className="jobs">
-          {experience.map((job) => (
-            <li key={`${job.title}-${job.start}`}>
-              <p className="meta">{job.start} to {job.end}</p>
-              <div>
-                <h3>{job.title}</h3>
-                <p className="org">{job.company}, {job.place}</p>
-                <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="skills" className="wrap block">
-        <h2>Skills</h2>
-        <dl className="skills">
-          {skills.map((skill) => (
-            <div key={skill.area}><dt>{skill.area}</dt><dd>{skill.items}</dd></div>
-          ))}
-        </dl>
-      </section>
-
-      <section id="education" className="wrap block split">
-        <div>
-          <h2>Education</h2>
-          {education.map((item) => (
-            <div key={item.title} className="study">
-              <h3>{item.title}</h3>
-              <p className="org">{item.school}, {item.when}</p>
-              <p>{item.note}</p>
-            </div>
-          ))}
-        </div>
-        <div>
-          <h2>Certifications</h2>
-          <ul className="certs">
-            {certifications.map((cert) => (
-              <li key={cert.name}><strong>{cert.name}</strong><span className="meta">{cert.issuer}, {cert.year}</span></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="contact" className="contact">
-        <div className="wrap">
-          {/* Static export serves this file as is, so next/image adds nothing here. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/hashan-eranga.webp" alt="Portrait of Hashan Eranga" width={480} height={480} loading="lazy" />
-          <div>
-            <h2>Talk to me about AI engineering</h2>
-            <p>I am open to AI engineering roles, collaborations, and teaching.</p>
-            <ul>
-              {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
-              <li><a href={`tel:${site.phone.replace(/ /g, "")}`}>{site.phone}</a></li>
-              <li><a href={site.linkedin} rel="me">linkedin.com/in/hashaneranga</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <Contact />
     </>
   );
 }

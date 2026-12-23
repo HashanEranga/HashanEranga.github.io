@@ -15,6 +15,7 @@ npm run build      # static files in out/
 
 - `src/data/site.ts`: experience, skills, education, certifications, and links
 - `src/data/projects.ts`: project pages. Each entry gets its own page and sitemap entry.
+- `src/data/bench.json`: benchmark logs for the home page explorer. Rebuild it with `scripts/build-bench-data.py`.
 - `public/images/`: portrait and social preview image
 - `CONTACT_EMAIL` repository variable: the email shown in the contact section. It is hidden when the variable is empty.
 
