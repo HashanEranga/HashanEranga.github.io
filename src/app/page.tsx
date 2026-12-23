@@ -5,6 +5,7 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Experience from '@/components/Experience';
+import Projects from '@/components/Projects';
 import Leadership from '@/components/Leadership';
 import Certifications from '@/components/Certifications';
 import Contact from '@/components/Contact';
@@ -54,15 +55,19 @@ export default function Home() {
         <Experience />
       </section>
       
-      <section id="leadership" className="py-20 bg-slate-800">
+      <section id="projects" className="py-20 bg-slate-800">
+        <Projects />
+      </section>
+      
+      <section id="leadership" className="py-20">
         <Leadership />
       </section>
       
-      <section id="certifications" className="py-20">
+      <section id="certifications" className="py-20 bg-slate-800">
         <Certifications />
       </section>
       
-      <section id="contact" className="py-20 bg-slate-800">
+      <section id="contact" className="py-20">
         <Contact />
       </section>
       

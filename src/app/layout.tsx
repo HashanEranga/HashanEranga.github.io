@@ -5,11 +5,19 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Hashan Eranga - Senior Software Engineer & Tech Leader",
-  description: "Senior Software Engineer at Cloud Solutions International specializing in .NET, Angular, and Cloud Architecture. IEEE Leader and Tech Innovator building tomorrow's solutions today.",
+  title: "Hashan Eranga - Senior Software Engineer | Applied AI",
+  description: "Senior Software Engineer building LLM applications, RAG pipelines, and AI agents, with a background in .NET, Angular, Docker, and Kubernetes.",
   keywords: [
     "Hashan Eranga",
     "Senior Software Engineer",
+    "AI Engineer",
+    "Generative AI",
+    "Agentic AI",
+    "LLM",
+    "RAG",
+    "Machine Learning",
+    "Semantic Kernel",
+    "LangChain",
     "Full Stack Developer",
     ".NET Developer",
     "Angular Developer",
@@ -43,14 +51,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://hashaneranga.github.io",
-    title: "Hashan Eranga - Senior Software Engineer & Tech Leader",
-    description: "Senior Software Engineer specializing in .NET, Angular, and Cloud Architecture. Building scalable enterprise solutions and leading technical teams.",
+    title: "Hashan Eranga - Senior Software Engineer | Applied AI",
+    description: "Senior Software Engineer building LLM applications, RAG pipelines, and AI agents, with a background in .NET, Angular, Docker, and Kubernetes.",
     siteName: "Hashan Eranga Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hashan Eranga - Senior Software Engineer & Tech Leader",
-    description: "Senior Software Engineer specializing in .NET, Angular, and Cloud Architecture.",
+    title: "Hashan Eranga - Senior Software Engineer | Applied AI",
+    description: "Senior Software Engineer building LLM applications, RAG pipelines, and AI agents, with a background in .NET, Angular, Docker, and Kubernetes.",
   },
 };
 
@@ -85,6 +93,10 @@ export default function RootLayout({
                 "name": "University of Peradeniya"
               },
               "knowsAbout": [
+                "Generative AI",
+                "Agentic AI",
+                "Retrieval-Augmented Generation",
+                "Machine Learning",
                 ".NET",
                 "Angular",
                 "Cloud Computing",
@@ -92,7 +104,7 @@ export default function RootLayout({
                 "Team Leadership"
               ],
               "sameAs": [
-                "https://www.linkedin.com/in/hashan-eranga-57584b136/",
+                "https://www.linkedin.com/in/hashaneranga",
                 "https://hashaneranga.github.io",
                 "https://github.com/hashaneranga"
               ]

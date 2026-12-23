@@ -8,26 +8,26 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "hashaneranga@ieee.org",
-    href: "mailto:hashaneranga@ieee.org"
+    value: "erangahashanperera@gmail.com",
+    href: "mailto:erangahashanperera@gmail.com"
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+94 78 563 0194",
-    href: "tel:+94785630194"
+    value: "+94 777 128 598",
+    href: "tel:+94777128598"
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
     value: "Connect with me",
-    href: "https://www.linkedin.com/in/hashan-eranga-57584b136/"
+    href: "https://www.linkedin.com/in/hashaneranga"
   },
   {
     icon: Github,
-    label: "Portfolio",
-    value: "hashaneranga.github.io",
-    href: "https://hashaneranga.github.io"
+    label: "GitHub",
+    value: "github.com/HashanEranga",
+    href: "https://github.com/HashanEranga"
   }
 ];
 
@@ -38,7 +38,7 @@ export default function Contact() {
   });
 
   return (
-    <section className="py-20 bg-slate-800">
+    <section className="py-20 bg-slate-900">
       <div className="container mx-auto px-4">
         <motion.div
           ref={ref}
@@ -71,14 +71,14 @@ export default function Contact() {
                       initial={{ opacity: 0, x: -30 }}
                       animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
                       transition={{ duration: 0.6, delay: index * 0.1 }}
-                      className="flex items-center space-x-4 p-4 bg-slate-900/50 rounded-lg border border-slate-700 hover:border-blue-500/30 transition-colors duration-300 group"
+                      className="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-blue-500/30 transition-colors duration-300 group"
                     >
                       <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                         <Icon className="text-white" size={20} />
                       </div>
                       <div className="flex-grow">
                         <p className="text-slate-400 text-sm">{contact.label}</p>
-                        <p className="text-white font-medium">{contact.value}</p>
+                        <p className="text-white font-medium break-all">{contact.value}</p>
                       </div>
                       {contact.href.startsWith('http') && (
                         <ExternalLink className="text-slate-400 group-hover:text-blue-400 transition-colors duration-300" size={16} />
@@ -111,12 +111,12 @@ export default function Contact() {
                   
                   <div className="flex items-center space-x-2 text-slate-300">
                     <MapPin size={16} />
-                    <span>Based in Sri Lanka 🇱🇰</span>
+                    <span>Based in Colombo, Sri Lanka 🇱🇰</span>
                   </div>
                 </div>
 
                 <motion.a
-                  href="https://www.linkedin.com/in/hashan-eranga-57584b136/"
+                  href="https://www.linkedin.com/in/hashaneranga"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 mt-6"

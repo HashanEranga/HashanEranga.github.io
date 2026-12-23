@@ -3,27 +3,13 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
-const skills = {
-  "Programming Languages": [
-    { name: "C#", level: 95, color: "from-blue-500 to-blue-600" },
-    { name: "TypeScript", level: 90, color: "from-blue-400 to-blue-500" },
-    { name: "JavaScript", level: 88, color: "from-yellow-500 to-yellow-600" }
-  ],
-  "Frameworks & Libraries": [
-    { name: ".NET Core", level: 95, color: "from-purple-500 to-purple-600" },
-    { name: "Angular", level: 90, color: "from-red-500 to-red-600" },
-    { name: "ASP.NET Core", level: 92, color: "from-blue-500 to-blue-600" }
-  ],
-  "Cloud & DevOps": [
-    { name: "Microsoft Azure", level: 85, color: "from-cyan-500 to-cyan-600" },
-    { name: "Docker", level: 80, color: "from-blue-600 to-blue-700" },
-    { name: "Kubernetes", level: 75, color: "from-indigo-500 to-indigo-600" }
-  ],
-  "Databases & Tools": [
-    { name: "SQL Server", level: 90, color: "from-orange-500 to-orange-600" },
-    { name: "MongoDB", level: 75, color: "from-green-500 to-green-600" },
-    { name: "Git", level: 92, color: "from-gray-500 to-gray-600" }
-  ]
+const skills: Record<string, string[]> = {
+  "Generative & Agentic AI": ["LLMs", "Prompt Engineering", "Semantic Kernel", "LangChain", "MCP", "Tool Calling", "Multi-Agent Orchestration"],
+  "RAG & Model Evaluation": ["Embeddings", "FAISS", "Chroma", "LoRA / QLoRA", "OpenAI Fine-Tuning", "LLM-as-Judge", "Langfuse"],
+  "Machine Learning & Data Science": ["Python", "scikit-learn", "TensorFlow / Keras", "OpenCV", "pandas", "NumPy", "Matplotlib"],
+  "Models & Cloud AI": ["Azure OpenAI", "OpenAI", "Anthropic Claude", "Google Gemini", "Ollama"],
+  "Software Engineering": ["C#", ".NET / ASP.NET Core", "TypeScript", "Angular", "FastAPI", "REST APIs", "Microservices"],
+  "Cloud, DevOps & Data": ["Microsoft Azure", "Docker", "Kubernetes", "CI/CD", "SQL", "MongoDB", "Git"]
 };
 
 export default function Skills() {
@@ -46,11 +32,11 @@ export default function Skills() {
               Technical Skills
             </h2>
             <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-              Expertise in modern technologies and frameworks for building enterprise solutions
+              From LLM systems and machine learning to enterprise delivery
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-2 gap-8">
             {Object.entries(skills).map(([category, categorySkills], categoryIndex) => (
               <motion.div
                 key={category}
@@ -60,22 +46,14 @@ export default function Skills() {
                 className="bg-slate-900/50 rounded-lg p-6 border border-slate-700"
               >
                 <h3 className="text-2xl font-bold text-white mb-6">{category}</h3>
-                <div className="space-y-4">
-                  {categorySkills.map((skill, index) => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-slate-300 font-medium">{skill.name}</span>
-                        <span className="text-slate-400 text-sm">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-slate-700 rounded-full h-2">
-                        <motion.div
-                          className={`h-2 rounded-full bg-gradient-to-r ${skill.color}`}
-                          initial={{ width: 0 }}
-                          animate={inView ? { width: `${skill.level}%` } : { width: 0 }}
-                          transition={{ duration: 1, delay: (categoryIndex * 0.2) + (index * 0.1) }}
-                        />
-                      </div>
-                    </div>
+                <div className="flex flex-wrap gap-2">
+                  {categorySkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm border border-blue-500/30"
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </motion.div>

@@ -46,7 +46,7 @@ export default function About() {
               About Me
             </h2>
             <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-              Passionate about building scalable solutions and leading technical teams to deliver exceptional results
+              Building AI systems that are grounded, evaluated, and ready for real use
             </p>
           </motion.div>
 
@@ -59,14 +59,15 @@ export default function About() {
                   Professional Journey
                 </h3>
                 <p className="text-slate-300 leading-relaxed mb-4">
-                  I&apos;m a <span className="text-blue-400 font-semibold">Senior Software Engineer</span> at 
-                  Cloud Solutions International with over 3 years of experience in enterprise software development. 
-                  My expertise spans across full-stack development, cloud architecture, and team leadership.
+                  I&apos;m a <span className="text-blue-400 font-semibold">Senior Software Engineer</span> at
+                  Cloud Solutions International with 5 years of experience in software engineering and applied AI.
+                  I build AI agents with Semantic Kernel, retrieval pipelines over internal documents, and the
+                  evaluation that checks accuracy, cost, and latency before release.
                 </p>
                 <p className="text-slate-300 leading-relaxed">
-                  Throughout my career, I&apos;ve specialized in building scalable applications using modern technologies 
-                  like <span className="text-blue-400">.NET</span>, <span className="text-red-400">Angular</span>, 
-                  and cloud platforms, particularly <span className="text-purple-400">Microsoft Azure</span>.
+                  I started in full-stack enterprise development with <span className="text-blue-400">.NET</span> and{' '}
+                  <span className="text-red-400">Angular</span>, deployed on Docker and Kubernetes. I have worked on
+                  data science and machine learning projects since 2021.
                 </p>
               </div>
 
@@ -76,9 +77,11 @@ export default function About() {
                   Education & Foundation
                 </h3>
                 <p className="text-slate-300 leading-relaxed">
-                  I hold a <span className="text-green-400 font-semibold">BSc. (Hons) in Computer Engineering</span> from 
-                  the University of Peradeniya (2017-2022), where I built a strong foundation in software engineering 
-                  principles, system design, and emerging technologies.
+                  I am reading for an <span className="text-green-400 font-semibold">MSc in Artificial Intelligence</span> at
+                  Kingston University, UK (2026 - Present). My dissertation covers LoRA fine-tuning and runtime monitoring
+                  to detect patient-state errors in clinical AI agents. I hold
+                  a <span className="text-green-400 font-semibold">BSc. (Hons) in Computer Engineering</span> from
+                  the University of Peradeniya (2017-2022).
                 </p>
               </div>
             </motion.div>
@@ -92,8 +95,8 @@ export default function About() {
                     <h4 className="text-lg font-semibold text-white">Leadership Impact</h4>
                   </div>
                   <p className="text-slate-300 text-sm">
-                    Mentored <span className="text-blue-400 font-bold">100+</span> undergraduate students 
-                    and led technical initiatives as IEEE Techverse Sri Lanka Publicity Team Leader
+                    Mentor engineers on responsible AI-assisted development, and led the IEEE SLSAC
+                    Technical Activities Sub-Committee
                   </p>
                 </div>
 
@@ -103,8 +106,8 @@ export default function About() {
                     <h4 className="text-lg font-semibold text-white">Technical Excellence</h4>
                   </div>
                   <p className="text-slate-300 text-sm">
-                    Architected enterprise-level applications, implemented microservices, 
-                    and optimized systems for scalability and performance
+                    Built production AI agents and RAG pipelines, and benchmarked prompting,
+                    fine-tuning, and RAG across about 10 models
                   </p>
                 </div>
 
@@ -114,8 +117,8 @@ export default function About() {
                     <h4 className="text-lg font-semibold text-white">Academic Contribution</h4>
                   </div>
                   <p className="text-slate-300 text-sm">
-                    Served as Casual Instructor at University of Peradeniya, bridging 
-                    theory and practical application for computer engineering students
+                    Delivered lectures and labs and mentored final-year projects as a Casual Instructor
+                    at the University of Peradeniya
                   </p>
                 </div>
 
@@ -125,8 +128,8 @@ export default function About() {
                     <h4 className="text-lg font-semibold text-white">Current Mission</h4>
                   </div>
                   <p className="text-slate-300 text-sm">
-                    Building tomorrow&apos;s solutions through cloud-native development, 
-                    team leadership, and continuous innovation in software engineering
+                    Making LLM agents reliable in high-stakes domains through evaluation,
+                    grounding, and runtime monitoring
                   </p>
                 </div>
               </div>

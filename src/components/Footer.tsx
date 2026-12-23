@@ -21,7 +21,7 @@ export default function Footer() {
           
           <div className="flex items-center justify-center space-x-2 text-slate-400 text-sm">
             <Code size={16} />
-            <span>© 2024 Hashan Eranga. All rights reserved.</span>
+            <span>© 2026 Hashan Eranga. All rights reserved.</span>
           </div>
           
           <p className="text-slate-500 text-xs">

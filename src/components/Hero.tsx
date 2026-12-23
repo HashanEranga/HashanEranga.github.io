@@ -63,7 +63,7 @@ export default function Hero() {
                   }}
                   className="absolute -top-4 -right-4 bg-blue-500 text-white p-3 rounded-lg shadow-lg"
                 >
-                  <span className="text-sm font-semibold">.NET</span>
+                  <span className="text-sm font-semibold">Agentic AI</span>
                 </motion.div>
                 
                 <motion.div
@@ -79,7 +79,7 @@ export default function Hero() {
                   }}
                   className="absolute -bottom-4 -left-4 bg-red-500 text-white p-3 rounded-lg shadow-lg"
                 >
-                  <span className="text-sm font-semibold">Angular</span>
+                  <span className="text-sm font-semibold">.NET</span>
                 </motion.div>
                 
                 <motion.div
@@ -95,7 +95,7 @@ export default function Hero() {
                   }}
                   className="absolute top-1/2 -right-6 bg-purple-500 text-white p-2 rounded-lg shadow-lg transform -translate-y-1/2"
                 >
-                  <span className="text-xs font-semibold">Cloud</span>
+                  <span className="text-xs font-semibold">RAG</span>
                 </motion.div>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="text-5xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent"
+              className="text-5xl lg:text-7xl font-bold mb-4 pb-2 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent"
             >
               Hashan Eranga
             </motion.h1>
@@ -138,7 +138,7 @@ export default function Hero() {
                 Senior Software Engineer
               </h2>
               <p className="text-xl text-slate-300">
-                Cloud Solutions International
+                Applied AI at Cloud Solutions International
               </p>
             </motion.div>
             
@@ -148,11 +148,11 @@ export default function Hero() {
               transition={{ delay: 1 }}
               className="text-lg text-slate-300 mb-8 max-w-2xl"
             >
-              Specializing in <span className="text-blue-400 font-semibold">.NET</span>, 
-              <span className="text-red-400 font-semibold"> Angular</span>, and 
-              <span className="text-purple-400 font-semibold"> Cloud Architecture</span>. 
-              Building tomorrow&apos;s solutions with 4+ years of enterprise experience and 
-              passionate about <span className="text-green-400 font-semibold">mentoring</span> the next generation of engineers.
+              I build <span className="text-blue-400 font-semibold">LLM applications</span>,{' '}
+              <span className="text-purple-400 font-semibold">RAG pipelines</span>, and{' '}
+              <span className="text-red-400 font-semibold">AI agents</span> for enterprise healthcare software,
+              backed by 5 years of software engineering experience with .NET, Angular, Docker, and Kubernetes.
+              Currently reading for an <span className="text-green-400 font-semibold">MSc in Artificial Intelligence</span>.
             </motion.p>
             
             {/* Action Buttons */}
@@ -163,7 +163,7 @@ export default function Hero() {
               className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8"
             >
               <motion.a
-                href="https://www.linkedin.com/in/hashan-eranga-57584b136/"
+                href="https://www.linkedin.com/in/hashaneranga"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200"
@@ -198,12 +198,12 @@ export default function Hero() {
               className="flex flex-wrap gap-6 justify-center lg:justify-start text-center"
             >
               <div className="bg-slate-800/50 rounded-lg p-4 min-w-[120px]">
-                <div className="text-2xl font-bold text-blue-400">4+</div>
+                <div className="text-2xl font-bold text-blue-400">5</div>
                 <div className="text-sm text-slate-300">Years Experience</div>
               </div>
               <div className="bg-slate-800/50 rounded-lg p-4 min-w-[120px]">
-                <div className="text-2xl font-bold text-purple-400">100+</div>
-                <div className="text-sm text-slate-300">Students Mentored</div>
+                <div className="text-2xl font-bold text-purple-400">MSc</div>
+                <div className="text-sm text-slate-300">AI, In Progress</div>
               </div>
               <div className="bg-slate-800/50 rounded-lg p-4 min-w-[120px]">
                 <div className="text-2xl font-bold text-green-400">IEEE</div>

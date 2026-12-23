@@ -6,28 +6,28 @@ import { Award } from 'lucide-react';
 
 const certifications = [
   {
-    name: "Hackadev - Social Innovation Bootcamp",
-    issuer: "Hackadev",
-    year: "2023"
+    name: "Develop Agentic .NET Applications Using Semantic Kernel",
+    issuer: "Udemy",
+    year: "2026"
+  },
+  {
+    name: "Fundamentals of Agentic AI",
+    issuer: "BuildrLabs (programme coursework)",
+    year: "2026"
+  },
+  {
+    name: "Containerization & Container Orchestration (Docker & Kubernetes)",
+    issuer: "DataCamp",
+    year: "2025"
+  },
+  {
+    name: "Artificial Intelligence in Embedded Systems",
+    issuer: "Professional Certificate",
+    year: "2021"
   },
   {
     name: "Fundamentals of TinyML",
     issuer: "edX Verified Certificate",
-    year: "2022"
-  },
-  {
-    name: "Artificial Intelligence in Embedded Systems",
-    issuer: "edX",
-    year: "2022"
-  },
-  {
-    name: "Data Structures Specialization",
-    issuer: "Coursera",
-    year: "2021"
-  },
-  {
-    name: "JSNation Live 2021 Participant",
-    issuer: "JSNation",
     year: "2021"
   }
 ];
@@ -39,7 +39,7 @@ export default function Certifications() {
   });
 
   return (
-    <section className="py-20 bg-slate-900">
+    <section className="py-20 bg-slate-800">
       <div className="container mx-auto px-4">
         <motion.div
           ref={ref}
@@ -63,7 +63,7 @@ export default function Certifications() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-slate-800/50 rounded-lg p-6 border border-slate-700 hover:border-blue-500/30 transition-colors duration-300"
+                className="bg-slate-900/50 rounded-lg p-6 border border-slate-700 hover:border-blue-500/30 transition-colors duration-300"
               >
                 <div className="flex items-start space-x-4">
                   <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
