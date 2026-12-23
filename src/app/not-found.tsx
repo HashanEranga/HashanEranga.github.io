@@ -2,9 +2,18 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="wrap missing">
-      <h1>This page does not exist</h1>
-      <p className="lede">The link may be old. <Link href="/">Go to the home page</Link>.</p>
-    </section>
+    <main className="not-found-shell">
+      <div className="not-found-card">
+        <p className="eyebrow">404 · Route Not Found</p>
+        <h1>This page is outside the dossier.</h1>
+        <p className="muted-copy">
+          Return to the portfolio overview to explore Hashan Eranga&apos;s AI engineering
+          experience, projects, and peer-reviewed publications.
+        </p>
+        <Link href="/" className="btn btn-primary">
+          Back to Portfolio
+        </Link>
+      </div>
+    </main>
   );
 }

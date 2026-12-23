@@ -1,0 +1,38 @@
+# Hashan Eranga — AI Engineer | Generative AI, RAG, Agentic AI & Machine Learning
+
+> Official portfolio of Hashan Eranga (also published as H. E. Perera / A. L. H. E. Perera), an AI-focused Senior Software Engineer based in Colombo, Sri Lanka, with 5 years of experience in software engineering and applied AI, data science and machine learning project work since 2021, peer-reviewed ML research in Nutrition & Food Science (Emerald), BIIRC 2025, and iPURSE 2025, and ongoing MSc Artificial Intelligence study at Kingston University, UK.
+
+## Canonical URLs
+
+- Portfolio Home: https://hashaneranga.github.io/
+- Research & Publications Index: https://hashaneranga.github.io/research/
+- CV (PDF): https://hashaneranga.github.io/HashanEranga_AI_Engineer_CV.pdf
+- GitHub: https://github.com/HashanEranga
+- LinkedIn: https://www.linkedin.com/in/hashaneranga
+- ResearchGate: https://www.researchgate.net/profile/Hashan-Perera-4
+
+## Peer-Reviewed Research & Publications
+
+- [Nutrition & Food Science (Emerald, Dec. 2026)](https://hashaneranga.github.io/research/estimating-glycemic-load-machine-learning/): S. K. Bhagya, L. M. Bandara, H. E. Perera et al., "Estimating glycemic load from food composition data: development and independent evaluation of a machine learning model," doi:10.1108/NFS-05-2026-0250. Evaluated 6 models on 775 foods (RF R² = 0.80); outperformed published equation on a 74-food independent set (RMSE = 7.75 vs. 10.48, p = 0.000124).
+- [BIIRC 2025](https://hashaneranga.github.io/research/mlp-glycemic-load-estimation-biirc-2025/): N. K. B. L. M. Bandara, G. S. K. Bhagya, A. L. H. E. Perera et al., "Development of a Multilayer Perceptron Architecture to Improve Glycemic Load Estimation from Nutritional Features over Traditional Machine Learning Models," Proc. 3rd BIIRC, Vol. 1(3), pp. 182–186, 2025. Custom MLP improved GL estimation (R² = 0.84, RMSE = 8.14) over RF, XGBoost, and SVR.
+- [iPURSE 2025](https://hashaneranga.github.io/research/predictgl-ai-web-application-ipurse-2025/): G. S. K. Bhagya, N. K. B. L. M. Bandara, A. L. H. E. Perera et al., "PredictGL: An AI-Driven Web Application for Glycemic Load Prediction Using Nutritional Composition Data," Proc. Peradeniya Univ. Int. Research Symp. (iPURSE), Vol. 26, 2025. Validated PredictGL via usability (n = 40; 90% higher confidence) and expert (n = 31) evaluations.
+
+## AI & Machine Learning Projects
+
+- [Prompting vs. Fine-Tuning vs. RAG Benchmark (2026)](https://hashaneranga.github.io/projects/prompt-tune-rag-bench/): Python, FAISS, Ollama, QLoRA, pandas — Compared three AI approaches on 100 held-out questions across ~10 models (~1,000 answers), fine-tuned 3 model sizes, independent LLM judge.
+- [HashForge: Multi-Agent Engineering Platform (2026)](https://hashaneranga.github.io/projects/hashforge/): Claude Code, Agent Orchestration — 22-stage pipeline with 18 role-based agents, independent cross-review, and 4 human sign-off points.
+- [Tickmark: Audit Risk Review Platform (2026, design stage)](https://hashaneranga.github.io/projects/tickmark/): LangChain, LangGraph, Multi-Agent Architecture, Financial Data — ISA 240 audit standard, rules-first scoring, specialist agents, verifier rejecting unsupported figures.
+- [Traffic Congestion Analyser (2026)](https://hashaneranga.github.io/projects/traffic-congestion-analyser/): C#, Semantic Kernel, Azure OpenAI — GPT-4o-mini vision congestion classification and faulty camera detection with structured JSON output.
+- [HashCode: AI Pull Request Reviewer (2026)](https://hashaneranga.github.io/projects/hashcode-pr-reviewer/): Python, Typer, Ollama — Reviews pull requests on a local LLM so proprietary code never leaves the network.
+- [PredictGL: Glycemic Load Prediction Platform (2025–2026)](https://hashaneranga.github.io/projects/predictgl/): Python, scikit-learn, FastAPI, MongoDB, Angular — FastAPI ML-serving backend, MongoDB store, Angular web interface for portion-adjusted and additive mixed-meal glycemic load predictions.
+- [Brain Tumour Detection from MRI (2021)](https://hashaneranga.github.io/projects/brain-tumour-mri/): TensorFlow/Keras, OpenCV, scikit-learn — CNN classifying tumours on 2,473 original and augmented MRI images with contour-based brain cropping.
+- [Diabetic Retinopathy Image Analysis (2021)](https://hashaneranga.github.io/projects/diabetic-retinopathy/): Python, OpenCV, Keras, PyWavelets — Retinal preprocessing using contour detection, histogram equalisation, wavelet transforms, and augmentation.
+
+## Experience & Education
+
+- Senior Software Engineer, Cloud Solutions International (April 2025 – Present, Colombo, Sri Lanka)
+- Software Engineer, Cloud Solutions International (February 2023 – April 2025, Colombo, Sri Lanka)
+- Associate Software Engineer, Future Labs (August 2022 – February 2023, Colombo, Sri Lanka)
+- Software Engineer Intern, Spark Teams (January 2022 – June 2022, Malabe, Sri Lanka)
+- MSc Artificial Intelligence (Ongoing, Sept. 2026 – Present), Kingston University, UK — Dissertation: LoRA fine-tuning and runtime monitoring to detect patient-state errors in clinical AI agents
+- BSc. (Hons) in Computer Engineering (3.4 GPA, 2017 – 2022), University of Peradeniya
