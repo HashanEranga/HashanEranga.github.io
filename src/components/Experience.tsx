@@ -8,28 +8,28 @@ const experiences = [
   {
     title: "Senior Software Engineer",
     company: "Cloud Solutions International",
-    period: "August 2025 - Present",
+    period: "April 2025 - Present",
     location: "Colombo, Sri Lanka",
     description: [
-      "Leading enterprise application development using .NET and Angular",
-      "Designing and implementing scalable microservices architecture",
-      "Mentoring junior developers and conducting code reviews",
-      "Collaborating with cross-functional teams on product delivery"
+      "Co-developed an LLM-based patient progress notes generator, now in production",
+      "Build production Semantic Kernel agents in .NET with tool calling, orchestration, and MCP",
+      "Develop RAG pipelines over internal documents: ingestion, chunking, embeddings, and vector search",
+      "Define AI evaluation and guardrails, including grounding checks and cost and latency budgets",
+      "Lead enterprise application design and mentor engineers on responsible AI-assisted development"
     ],
-    technologies: [".NET", "Angular", "Azure", "Docker", "Kubernetes"]
+    technologies: ["Semantic Kernel", "RAG", "MCP", "Azure OpenAI", ".NET", "Angular", "Kubernetes"]
   },
   {
     title: "Software Engineer",
     company: "Cloud Solutions International",
-    period: "February 2023 - October 2025",
+    period: "February 2023 - April 2025",
     location: "Colombo, Sri Lanka",
     description: [
-      "Developed enterprise-level applications using .NET and Angular",
-      "Implemented cloud-native solutions using Azure services",
-      "Optimized database performance and scalability",
-      "Led migration of legacy systems to modern tech stack"
+      "Developed full-stack features for large-scale enterprise healthcare applications",
+      "Built and maintained containerised environments with Docker and Kubernetes",
+      "Modernised legacy modules and improved database schemas, queries, and runtime performance"
     ],
-    technologies: [".NET", "Angular", "SQL Server", "Azure"]
+    technologies: [".NET", "Angular", "SQL", "Docker", "Kubernetes"]
   },
   {
     title: "Associate Software Engineer",
@@ -37,25 +37,31 @@ const experiences = [
     period: "August 2022 - February 2023",
     location: "Colombo, Sri Lanka",
     description: [
-      "Specialized in machine learning solution development",
-      "Implemented data analytics platform features",
-      "Built responsive web applications",
-      "Contributed to product engineering services"
+      "Developed cloud-native web and mobile applications across the full development lifecycle",
+      "Gained hands-on experience in machine learning, data analytics, and DevOps pipelines"
     ],
     technologies: ["Machine Learning", "Data Analytics", "Web Development"]
+  },
+  {
+    title: "Software Engineer Intern",
+    company: "Spark Teams",
+    period: "January 2022 - June 2022",
+    location: "Malabe, Sri Lanka",
+    description: [
+      "Developed software with technical, marketing, and business analysis teams"
+    ],
+    technologies: ["Full-Stack Development"]
   },
   {
     title: "Casual Instructor",
     company: "University of Peradeniya",
     period: "May 2021 - October 2022",
-    location: "Sri Lanka",
+    location: "Peradeniya, Sri Lanka",
     description: [
-      "Taught computer engineering concepts to undergraduates",
-      "Developed curriculum materials and assignments",
-      "Mentored students in software development projects",
-      "Conducted laboratory sessions and practical workshops"
+      "Delivered undergraduate lectures and labs",
+      "Mentored students on final-year projects"
     ],
-    technologies: ["Teaching", "Mentoring", "Curriculum Development"]
+    technologies: ["Teaching", "Mentoring"]
   }
 ];
 
@@ -79,7 +85,7 @@ export default function Experience() {
               Professional Experience
             </h2>
             <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-              Building enterprise solutions and leading technical initiatives across various organizations
+              Enterprise software, applied AI, and university teaching
             </p>
           </div>
 

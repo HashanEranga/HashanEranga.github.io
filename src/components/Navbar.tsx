@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, Home, User, Code, Briefcase, Award, Phone, Users } from 'lucide-react';
+import { Menu, X, Home, User, Code, Briefcase, Award, Phone, Users, FolderGit2 } from 'lucide-react';
 
 const navItems = [
   { name: 'Home', href: '#hero', icon: Home },
   { name: 'About', href: '#about', icon: User },
   { name: 'Skills', href: '#skills', icon: Code },
   { name: 'Experience', href: '#experience', icon: Briefcase },
+  { name: 'Projects', href: '#projects', icon: FolderGit2 },
   { name: 'Leadership', href: '#leadership', icon: Users },
   { name: 'Certifications', href: '#certifications', icon: Award },
   { name: 'Contact', href: '#contact', icon: Phone },
@@ -81,8 +82,8 @@ export default function Navbar() {
           </motion.div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
+          <div className="hidden lg:block">
+            <div className="ml-10 flex items-baseline space-x-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeSection === item.href.slice(1);
@@ -112,7 +113,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsOpen(!isOpen)}
@@ -131,7 +132,7 @@ export default function Navbar() {
           height: isOpen ? 'auto' : 0,
           opacity: isOpen ? 1 : 0,
         }}
-        className="md:hidden overflow-hidden bg-slate-900/95 backdrop-blur-sm border-b border-slate-700"
+        className="lg:hidden overflow-hidden bg-slate-900/95 backdrop-blur-sm border-b border-slate-700"
       >
         <div className="px-2 pt-2 pb-3 space-y-1">
           {navItems.map((item) => {

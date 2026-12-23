@@ -2,22 +2,20 @@
 
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Users, Award, Calendar } from 'lucide-react';
+import { Users, Calendar } from 'lucide-react';
 
 const leadership = [
   {
     title: "SLSAC Technical Activities Sub-Committee Project Lead",
     organization: "IEEE Sri Lanka Section",
     period: "March 2022 - February 2023",
-    description: "Led technical initiatives for IEEE Sri Lanka Student Activities Committee, organizing educational programs and coordinating with industry professionals for knowledge sharing.",
-    impact: "Organized 15+ technical workshops and facilitated industry-academia collaboration"
+    description: "Led the sub-committee that organised programs to widen awareness of emerging technologies among IEEE student volunteers across Sri Lanka."
   },
   {
     title: "Publicity Team Leader",
     organization: "IEEE Techverse Sri Lanka",
     period: "April 2021 - March 2022",
-    description: "Managed community outreach and engagement programs, establishing partnerships with educational institutions and increasing student participation.",
-    impact: "Increased student participation by 200% and mentored 200+ students in technology career paths"
+    description: "Led publicity for one of Sri Lanka's prominent IEEE student-driven technology events."
   }
 ];
 
@@ -28,7 +26,7 @@ export default function Leadership() {
   });
 
   return (
-    <section className="py-20 bg-slate-800">
+    <section className="py-20 bg-slate-900">
       <div className="container mx-auto px-4">
         <motion.div
           ref={ref}
@@ -52,7 +50,7 @@ export default function Leadership() {
                 initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                 animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="bg-slate-900/50 rounded-lg p-8 border border-slate-700"
+                className="bg-slate-800/50 rounded-lg p-8 border border-slate-700"
               >
                 <div className="flex items-start space-x-4">
                   <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
@@ -67,13 +65,7 @@ export default function Leadership() {
                         <span>{role.period}</span>
                       </div>
                     </div>
-                    <p className="text-slate-300 mb-4 leading-relaxed">{role.description}</p>
-                    <div className="bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded-lg p-4 border border-green-500/30">
-                      <div className="flex items-start space-x-2">
-                        <Award className="text-green-400 mt-1 flex-shrink-0" size={20} />
-                        <p className="text-green-300 font-medium">{role.impact}</p>
-                      </div>
-                    </div>
+                    <p className="text-slate-300 leading-relaxed">{role.description}</p>
                   </div>
                 </div>
               </motion.div>

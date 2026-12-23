@@ -11,7 +11,8 @@ A modern, responsive portfolio website built with Next.js, TypeScript, and Tailw
 - **Professional Sections**: 
   - Hero with profile image
   - About Me
-  - Technical Skills with animated progress bars
+  - Technical Skills
+  - Projects
   - Professional Experience with timeline
   - Leadership & Community Impact
   - Certifications
