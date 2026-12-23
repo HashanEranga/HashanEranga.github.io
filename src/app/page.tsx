@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AgentFlow from "@/components/AgentFlow";
-import SetupChart from "@/components/SetupChart";
+import ProjectArt from "@/components/ProjectArt";
 import { Contact, JsonLd } from "@/components/Shell";
-import TraceExplorer from "@/components/TraceExplorer";
+import VectorField from "@/components/VectorField";
 import { caseStudies, otherProjects } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -51,83 +50,60 @@ const jsonLd = {
   ],
 };
 
+const production = [
+  { name: "Clinical notes", text: "An LLM-based generator that drafts patient progress notes. I co-developed it with my team." },
+  { name: "Agents", text: "Semantic Kernel agents in .NET, with tool calling and internal services exposed through MCP." },
+  { name: "Retrieval", text: "RAG over internal documents, from ingestion and chunking to vector search." },
+  { name: "Model choice", text: "One layer over OpenAI, Azure OpenAI, and local models, so teams can switch on cost, speed, or quality." },
+];
+
 export default function Home() {
   return (
     <>
       <JsonLd data={jsonLd} />
 
-      <section className="hero wrap">
-        <h1>Hashan Eranga builds AI agents and measures whether they work.</h1>
-        <div>
-          <p className="lede">
-            I am a Senior Software Engineer in Colombo, Sri Lanka. I build LLM applications, RAG pipelines, and
-            agents that run in production in enterprise healthcare software.
-          </p>
-          <p className="actions">
-            <a className="button" href="#contact">Contact me</a>
-            <a href={site.github} rel="me">GitHub</a>
-            <a href={site.linkedin} rel="me">LinkedIn</a>
-          </p>
+      <section className="hero">
+        <VectorField />
+        <div className="hero-text wrap">
+          <h1><span className="name">Hashan Eranga</span> <span className="claim">builds AI agents and measures whether they work.</span></h1>
+          <div>
+            <p>
+              I am a Senior Software Engineer in Colombo, Sri Lanka. My LLM applications, RAG pipelines, and agents run
+              in production in enterprise healthcare software.
+            </p>
+            <p className="actions">
+              <a className="button" href="#contact">Contact me</a>
+              <a href={site.github} rel="me">GitHub</a>
+              <a href={site.linkedin} rel="me">LinkedIn</a>
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="wrap" aria-labelledby="trace-title">
-        <h2 id="trace-title" className="trace-title">Pick a question. See which method gets it right.</h2>
-        <TraceExplorer />
+      <section id="work" className="work" aria-label="Projects">
+        {caseStudies.map((project, index) => (
+          <article key={project.slug} className="panel" data-tone={index + 1}>
+            <div>
+              <h2><Link href={`/projects/${project.slug}/`}>{project.name.replace("-", "\u2011")}</Link></h2>
+              <p>{project.summary}</p>
+              <p className="stack">{project.stack.join(", ")}</p>
+              <p className="stack">{project.year}{project.status && `, ${project.status.toLowerCase()}`}</p>
+            </div>
+            <ProjectArt slug={project.slug} />
+          </article>
+        ))}
       </section>
 
-      <section className="wrap block duo" aria-labelledby="result-title">
-        <div>
-          <h2 id="result-title">A small model with documents beat GPT‑4.1 without them</h2>
-          <p>
-            I ran 10 setups over 100 held-out questions and had an independent LLM judge score all 1,000 answers.
-            Retrieval lifted Llama 3.1 8B from 1.93 to 3.97, and cut safety flags from 26% to 5%.
-          </p>
-          <p>
-            The logs also show what to fix next: the exact section reached the model on only 32 of 100 questions.
-          </p>
-          <p><Link href={`/projects/${caseStudies[0].slug}/`}>Read the full method and results</Link></p>
-        </div>
-        <SetupChart />
-      </section>
-
-      <section className="wrap block" aria-labelledby="flow-title">
-        <h2 id="flow-title">I let code decide and agents explain</h2>
-        <p className="lede">
-          This is my design for Tickmark, which helps auditors find risky journal entries. Agents work only where
-          judgement and language help. Select a step to see why.
-        </p>
-        <AgentFlow />
-        <p><Link href="/projects/tickmark-audit-journal-entry-review/">Read the Tickmark design</Link></p>
-      </section>
-
-      <section className="wrap block production" aria-labelledby="prod-title">
+      <section className="wrap block" aria-labelledby="prod-title">
         <h2 id="prod-title">In production at Cloud Solutions International</h2>
-        <ul>
-          <li><h3>Clinical notes</h3><p>Co-developed an LLM-based generator that drafts patient progress notes.</p></li>
-          <li><h3>Agents</h3><p>Semantic Kernel agents in .NET, with tool calling and internal services exposed through MCP.</p></li>
-          <li><h3>Retrieval</h3><p>RAG over internal documents, from ingestion and chunking to vector search.</p></li>
-          <li><h3>Model choice</h3><p>One layer over OpenAI, Azure OpenAI, and local models, so teams can switch on cost, speed, or quality.</p></li>
+        <ul className="rows">
+          {production.map((item) => <li key={item.name}><h3>{item.name}</h3><p>{item.text}</p></li>)}
         </ul>
         <p><Link href="/about/">See my experience, skills, and education</Link></p>
       </section>
 
-      <section id="work" className="wrap block">
-        <h2>All projects</h2>
-        <ul className="work">
-          {caseStudies.map((project) => (
-            <li key={project.slug}>
-              <h3><Link href={`/projects/${project.slug}/`}>{project.name}</Link></h3>
-              <div>
-                <p>{project.summary}</p>
-                <p className="meta">{project.stack.join(", ")}</p>
-              </div>
-              <p className="meta year">{project.year}{project.status && <span>{project.status}</span>}</p>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="sub">More on GitHub</h3>
+      <section className="wrap block" aria-labelledby="more-title">
+        <h2 id="more-title">More on GitHub</h2>
         <ul className="more">
           {otherProjects.map((project) => (
             <li key={project.name}>

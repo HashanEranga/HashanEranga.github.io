@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AgentFlow from "@/components/AgentFlow";
+import ProjectArt from "@/components/ProjectArt";
+import SetupChart from "@/components/SetupChart";
 import { JsonLd } from "@/components/Shell";
+import TraceExplorer from "@/components/TraceExplorer";
 import { caseStudies, type Table } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -60,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
   const url = `${site.url}/projects/${slug}/`;
 
   return (
-    <article className="wrap case">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -86,11 +90,28 @@ export default async function ProjectPage({ params }: Props) {
           ],
         }}
       />
-      <header>
-        <p className="meta"><Link href="/#work">All work</Link></p>
-        <h1>{project.heading}</h1>
-        <p className="lede">{project.summary}</p>
+      <header className="panel case-head" data-tone={index + 1}>
+        <div>
+          <h1>{project.heading.replace("-", "\u2011")}</h1>
+          <p>{project.summary}</p>
+        </div>
+        <ProjectArt slug={slug} />
       </header>
+      {slug === "rag-vs-fine-tuning-vs-prompting" && (
+        <section className="wrap demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Pick a question. See which method gets it right.</h2>
+          <TraceExplorer />
+          <SetupChart />
+        </section>
+      )}
+      {slug === "tickmark-audit-journal-entry-review" && (
+        <section className="wrap demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Code decides and agents explain</h2>
+          <p>Agents work only where judgement and language help. Select a step to see why.</p>
+          <AgentFlow />
+        </section>
+      )}
+      <div className="wrap case">
       <aside>
         <dl>
           <div><dt>Year</dt><dd>{project.year}</dd></div>
@@ -111,6 +132,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         ))}
         <p className="next">Next: <Link href={`/projects/${next.slug}/`}>{next.name}</Link></p>
+      </div>
       </div>
     </article>
   );
