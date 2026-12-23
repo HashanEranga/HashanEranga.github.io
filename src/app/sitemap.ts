@@ -1,13 +1,35 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/data/projects";
-import { site } from "@/data/site";
+import { profile, projects, publications } from "@/data/cv";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+
   return [
-    { url: `${site.url}/`, images: [`${site.url}/images/hashan-eranga.jpg`] },
-    { url: `${site.url}/about/` },
-    ...caseStudies.map(({ slug }) => ({ url: `${site.url}/projects/${slug}/` })),
+    {
+      url: `${profile.website}/`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 1.0,
+    },
+    {
+      url: `${profile.website}/research/`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...publications.map((pub) => ({
+      url: `${profile.website}/research/${pub.slug}/`,
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority: 0.85,
+    })),
+    ...projects.map((proj) => ({
+      url: `${profile.website}/projects/${proj.id}/`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

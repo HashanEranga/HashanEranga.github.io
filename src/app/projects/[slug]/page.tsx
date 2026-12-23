@@ -1,139 +1,306 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import AgentFlow from "@/components/AgentFlow";
-import ProjectArt from "@/components/ProjectArt";
-import SetupChart from "@/components/SetupChart";
-import { JsonLd } from "@/components/Shell";
-import TraceExplorer from "@/components/TraceExplorer";
-import { caseStudies, type Table } from "@/data/projects";
-import { site } from "@/data/site";
+import { profile, projects, publications } from "@/data/cv";
+import { SubpageHeader } from "@/components/SubpageHeader";
+import {
+  IconArrowUpRight,
+  IconBookOpen,
+  IconGithub,
+} from "@/components/Icons";
 
-type Props = { params: Promise<{ slug: string }> };
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }));
+interface PageProps {
+  params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = caseStudies.find((item) => item.slug === slug);
+  const project = projects.find((p) => p.id === slug);
   if (!project) return {};
+
+  const description = `${project.title} (${project.year}) — ${project.bullets.join(" ")} Built with ${project.stack.join(", ")}.`;
+
   return {
-    title: project.heading,
-    description: project.description,
-    alternates: { canonical: `/projects/${slug}/` },
+    title: project.title,
+    description,
+    keywords: [
+      project.title,
+      project.categoryLabel,
+      ...project.stack,
+      profile.name,
+      "AI Engineer Portfolio",
+    ],
+    alternates: {
+      canonical: `/projects/${project.id}/`,
+    },
     openGraph: {
       type: "article",
-      url: `/projects/${slug}/`,
-      siteName: site.name,
-      title: project.heading,
-      description: project.description,
-      locale: "en_GB",
-      images: [{ url: "/images/og.png", width: 1200, height: 630, alt: "Hashan Eranga, AI engineer and senior software engineer" }],
+      url: `${profile.website}/projects/${project.id}/`,
+      title: `${project.title} | ${profile.name}`,
+      description,
+      images: [{ url: profile.ogImage, width: 1200, height: 630 }],
     },
   };
 }
 
-function DataTable({ table }: { table: Table }) {
-  return (
-    <div className="table-scroll" tabIndex={0} role="region" aria-label={table.caption}>
-      <table>
-        <caption>{table.caption}</caption>
-        <thead><tr>{table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
-        <tbody>
-          {table.rows.map((row, index) => (
-            <tr key={row[0]} className={index === table.highlight ? "best" : undefined}>
-              {row.map((cell, column) => column === 0 ? <th key={column} scope="row">{cell}</th> : <td key={column}>{cell}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-export default async function ProjectPage({ params }: Props) {
+export default async function ProjectDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const index = caseStudies.findIndex((item) => item.slug === slug);
-  if (index < 0) notFound();
-  const project = caseStudies[index];
-  const next = caseStudies[(index + 1) % caseStudies.length];
-  const url = `${site.url}/projects/${slug}/`;
+  const project = projects.find((p) => p.id === slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  const linkedPapers = project.relatedPublicationIds
+    ? publications.filter((p) => project.relatedPublicationIds?.includes(p.id))
+    : [];
+
+  const relatedProjects = projects
+    .filter((p) => p.id !== project.id && p.category === project.category)
+    .slice(0, 2);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: profile.name,
+            item: `${profile.website}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: `${profile.website}/#projects`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.shortTitle,
+            item: `${profile.website}/projects/${project.id}/`,
+          },
+        ],
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        name: project.title,
+        description: project.bullets.join(" "),
+        dateCreated: project.year,
+        programmingLanguage: project.stack,
+        url: `${profile.website}/projects/${project.id}/`,
+        ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
+        author: {
+          "@type": "Person",
+          name: profile.name,
+          url: `${profile.website}/`,
+        },
+      },
+    ],
+  };
 
   return (
-    <article>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "TechArticle",
-              headline: project.heading,
-              description: project.description,
-              url,
-              mainEntityOfPage: url,
-              image: `${site.url}/images/og.png`,
-              keywords: project.stack.join(", "),
-              inLanguage: "en",
-              author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: `${site.url}/` },
-            },
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-                { "@type": "ListItem", position: 2, name: project.name, item: url },
-              ],
-            },
-          ],
-        }}
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="panel case-head" data-tone={index + 1}>
-        <div>
-          <h1>{project.heading.replace("-", "\u2011")}</h1>
-          <p>{project.summary}</p>
-        </div>
-        <ProjectArt slug={slug} />
-      </header>
-      {slug === "rag-vs-fine-tuning-vs-prompting" && (
-        <section className="wrap demo" aria-labelledby="demo-title">
-          <h2 id="demo-title">Pick a question. See which method gets it right.</h2>
-          <TraceExplorer />
-          <SetupChart />
-        </section>
-      )}
-      {slug === "tickmark-audit-journal-entry-review" && (
-        <section className="wrap demo" aria-labelledby="demo-title">
-          <h2 id="demo-title">Code decides and agents explain</h2>
-          <p>Agents work only where judgement and language help. Select a step to see why.</p>
-          <AgentFlow />
-        </section>
-      )}
-      <div className="wrap case">
-      <aside>
-        <dl>
-          <div><dt>Year</dt><dd>{project.year}</dd></div>
-          {project.status && <div><dt>Status</dt><dd>{project.status}</dd></div>}
-          <div><dt>Built with</dt><dd>{project.stack.join(", ")}</dd></div>
-          {project.repos.length > 0 && (
-            <div><dt>Source</dt>{project.repos.map((repo) => <dd key={repo.url}><a href={repo.url}>{repo.label}</a></dd>)}</div>
-          )}
-        </dl>
-      </aside>
-      <div className="prose">
-        {project.sections.map((section) => (
-          <section key={section.heading}>
-            <h2>{section.heading}</h2>
-            {section.text?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
-            {section.table && <DataTable table={section.table} />}
-          </section>
-        ))}
-        <p className="next">Next: <Link href={`/projects/${next.slug}/`}>{next.name}</Link></p>
+      <div className="page-backdrop" aria-hidden="true" />
+      <div className="site-wrapper">
+        <SubpageHeader />
+
+        <main id="main-content" className="subpage-main">
+          <div className="container">
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Portfolio</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/#projects">Projects</Link>
+              <span aria-hidden="true">/</span>
+              <span>{project.shortTitle}</span>
+            </nav>
+
+            <article className="detail-card">
+              <div className="pub-meta-row">
+                <div className="pub-badges">
+                  <span
+                    className={`badge ${
+                      project.category === "genai"
+                        ? "badge-emerald"
+                        : "badge-amber"
+                    }`}
+                  >
+                    {project.categoryLabel}
+                  </span>
+                  <time dateTime={project.year} className="badge badge-neutral">
+                    {project.year}
+                  </time>
+                  {project.status && (
+                    <span className="badge badge-neutral">{project.status}</span>
+                  )}
+                </div>
+
+                {project.repoUrl && project.repoName && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="repo-link"
+                  >
+                    <IconGithub size={15} />
+                    <span>{project.repoName}</span>
+                    <IconArrowUpRight size={14} />
+                  </a>
+                )}
+              </div>
+
+              <h1 className="detail-title">{project.title}</h1>
+
+              <div className="tag-list" style={{ marginTop: 18 }}>
+                {project.highlights.map((h) => (
+                  <span key={h} className="badge badge-emerald">
+                    {h}
+                  </span>
+                ))}
+              </div>
+
+              <section style={{ marginTop: 28 }}>
+                <h2 className="dossier-key" style={{ margin: 0 }}>
+                  CV Specification
+                </h2>
+                <ul className="exp-bullets" style={{ marginTop: 12 }}>
+                  {project.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section style={{ marginTop: 28 }}>
+                <h2 className="dossier-key" style={{ margin: "0 0 12px" }}>
+                  System Pipeline Architecture
+                </h2>
+                <div
+                  className="pipeline-strip pipeline-strip-wide"
+                  style={{ marginTop: 0 }}
+                >
+                  {project.pipeline.map((stage, idx) => (
+                    <div
+                      key={`${project.id}-page-${idx}`}
+                      className="pipeline-node"
+                    >
+                      <div className="pipeline-node-title">
+                        0{idx + 1} · {stage.label}
+                      </div>
+                      <div className="pipeline-node-sub">{stage.sublabel}</div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section style={{ marginTop: 28 }}>
+                <h2 className="dossier-key" style={{ margin: 0 }}>
+                  Technology Stack
+                </h2>
+                <div className="tag-list" style={{ marginTop: 12 }}>
+                  {project.stack.map((tech) => (
+                    <span key={tech} className="tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </section>
+
+              {linkedPapers.length > 0 && (
+                <section style={{ marginTop: 30 }}>
+                  <h2 className="dossier-key" style={{ margin: "0 0 12px" }}>
+                    Peer-Reviewed Publications ({linkedPapers.length})
+                  </h2>
+                  <div
+                    style={{ display: "flex", flexDirection: "column", gap: 10 }}
+                  >
+                    {linkedPapers.map((paper) => (
+                      <Link
+                        key={paper.id}
+                        href={`/research/${paper.slug}/`}
+                        className="contact-item"
+                      >
+                        <div className="contact-item-left">
+                          <IconBookOpen size={16} />
+                          <span>
+                            <strong>{paper.venueShort}:</strong> {paper.title}
+                          </span>
+                        </div>
+                        <IconArrowUpRight size={15} />
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <div className="pub-actions" style={{ marginTop: 30 }}>
+                {project.repoUrl && project.repoName ? (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    <IconGithub size={16} />
+                    <span>View {project.repoName} on GitHub</span>
+                    <IconArrowUpRight size={15} />
+                  </a>
+                ) : (
+                  <span className="badge badge-neutral">
+                    Private / architecture project — no public repo in CV
+                  </span>
+                )}
+                <Link href="/#projects" className="btn btn-ghost">
+                  <span>All Projects</span>
+                </Link>
+              </div>
+            </article>
+
+            {relatedProjects.length > 0 && (
+              <section style={{ marginTop: 44 }}>
+                <h2 className="dossier-key" style={{ marginBottom: 14 }}>
+                  More {project.categoryLabel} Projects
+                </h2>
+                <div className="projects-grid">
+                  {relatedProjects.map((rel) => (
+                    <Link
+                      key={rel.id}
+                      href={`/projects/${rel.id}/`}
+                      className="project-card"
+                    >
+                      <div className="project-top">
+                        <span className="badge badge-neutral">
+                          {rel.categoryLabel}
+                        </span>
+                        <span className="project-year">{rel.year}</span>
+                      </div>
+                      <h3 className="project-title">{rel.title}</h3>
+                      <p
+                        className="muted-copy"
+                        style={{ margin: "10px 0 0", fontSize: 15 }}
+                      >
+                        {rel.bullets[0]}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        </main>
       </div>
-      </div>
-    </article>
+    </>
   );
 }
